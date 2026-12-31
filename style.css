@@ -61,3 +61,23 @@ body:has(#btnQR.active) aside { opacity: 0; pointer-events: none; }
 .loading #loader { opacity: 1; pointer-events: auto; }
 
 #rays, #orb { display: none; }
+
+@media (max-width: 600px) {
+  header { top: calc(12px + env(safe-area-inset-top)); }
+  header button { min-width: 76px; }
+
+  nav, aside { left: 12px; right: 12px; transform: none; gap: 4px; box-shadow: none; background: rgba(255,252,246,.94); }
+  nav button, aside button { flex: 1; padding: 0; }
+
+  nav { bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 0 0 20px 20px; }
+  nav button { height: 44px; border-radius: 14px; font-size: 15px; }
+
+  aside { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); flex-direction: row; padding: 6px 6px 4px;
+    border-radius: 20px 20px 0 0; border-bottom: 1px solid rgba(59,48,38,.12); }
+  aside button { height: 36px; border-radius: 12px; font-size: 13px; }
+  aside button.active { background: rgba(59,48,38,.13); color: #3b3026; }
+
+  /* khi xem mã, hàng thời tiết ẩn nên bo tròn lại thanh chính */
+  body:has(#btnQR.active) nav { border-radius: 20px; }
+  #hint { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}

@@ -519,7 +519,7 @@
     rainU.uTime.value = elapsed;
     rainU.uSlant.value = .06 + now.wind * .12;
     rainU.uAlpha.value = now.rain * (1 - qr);
-    moteU.uAlpha.value = now.motes * (1 - qr);
+moteU.uAlpha.value = 0;
     moteU.uColor.value.set(now.mote0, now.mote1, now.mote2);
     updatePetals(dt, windTime, now.wind * calm, qr);
 
