@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vườn Xuân</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="orb"></div>
+  <canvas id="scene"></canvas>
+  <div id="flash"></div>
+  <div id="rays"></div><div id="focus"></div><div id="vignette"></div>
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <span id="title" hidden></span>
+  <header id="trees" role="group" aria-label="Chọn cây">
+    <button data-tree="mai" class="active">Mai</button>
+    <button data-tree="dao">Đào</button>
+  </header>
+  <aside aria-label="Thời tiết">
+    <button data-weather="sun" class="active">Nắng</button>
+    <button data-weather="rain">Mưa</button>
+    <button data-weather="storm">Bão</button>
+    <button data-weather="night">Đêm</button>
+  </aside>
+  <p id="hint"></p>
+  <nav>
+    <button id="btnTree" class="active">Cây</button>
+    <button id="btnQR">Mã QR</button>
+    <button id="btnNew">Tạo mã</button>
+  </nav>
+  <form id="maker" hidden>
+    <label for="qrText">Link hoặc lời chúc</label>
+    <input id="qrText" type="text" placeholder="https://" autocomplete="off" required>
+    <p id="makerMsg" role="alert"></p>
+    <div>
+      <button type="button" id="btnClose">Đóng</button>
+      <button type="submit" class="solid">Tạo</button>
+    </div>
+  </form>
+  <div id="loader">Đang tải</div>
+  <p id="error" hidden>Không tải được thư viện. Hãy kiểm tra mạng rồi tải lại trang.</p>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="layout.js"></script>
+  <script src="shaders.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
