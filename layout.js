@@ -63,11 +63,7 @@ function getMatrix() {
   return (typeof qrcode === 'function' && makeMatrix(text)) || DEFAULT_QR;
 }
 
-// Nội dung lấy từ địa chỉ trang (?qr=...), không có thì dùng mã mẫu
-function getMatrix() {
-  const text = new URLSearchParams(location.search).get('qr');
-  return (text && typeof qrcode === 'function' && makeMatrix(text)) || DEFAULT_QR;
-}
+
 
 // Toàn bộ cây và mặt đất. Thân, rễ và cành lớn được "đúc" thành MỘT khối liền
 // (trường khoảng cách + surface nets); cành nhỏ, lá, hoa dựng bằng tam giác.
