@@ -55,6 +55,13 @@ function makeMatrix(text) {
   }
   return null;
 }
+// Link mặc định khi mở trang; có ?qr=... thì dùng nội dung đó
+const DEFAULT_LINK = 'https://duyanh-dev.github.io/something-is-coming/';
+
+function getMatrix() {
+  const text = new URLSearchParams(location.search).get('qr') || DEFAULT_LINK;
+  return (typeof qrcode === 'function' && makeMatrix(text)) || DEFAULT_QR;
+}
 
 // Nội dung lấy từ địa chỉ trang (?qr=...), không có thì dùng mã mẫu
 function getMatrix() {
