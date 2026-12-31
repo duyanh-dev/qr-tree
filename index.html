@@ -17,6 +17,7 @@
     <button data-tree="mai" class="active">Mai</button>
     <button data-tree="dao">Đào</button>
   </header>
+  <button id="btnWeather" aria-expanded="false">Nắng ▾</button>
   <aside aria-label="Thời tiết">
     <button data-weather="sun" class="active">Nắng</button>
     <button data-weather="rain">Mưa</button>
@@ -46,5 +47,19 @@
   <script src="layout.js"></script>
   <script src="shaders.js"></script>
   <script src="main.js"></script>
+  <script>
+    // Ngăn thời tiết trên điện thoại
+    (() => {
+      const toggle = document.getElementById('btnWeather');
+      const open = on => { document.body.classList.toggle('wx', on); toggle.setAttribute('aria-expanded', on); };
+      toggle.addEventListener('click', () => open(!document.body.classList.contains('wx')));
+      document.querySelectorAll('[data-weather]').forEach(b => b.addEventListener('click', () => {
+        toggle.textContent = b.textContent + ' ▾';
+        open(false);
+      }));
+      document.getElementById('scene').addEventListener('pointerdown', () => open(false));
+      document.querySelector('nav').addEventListener('click', () => open(false));
+    })();
+  </script>
 </body>
 </html>

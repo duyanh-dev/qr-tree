@@ -269,7 +269,7 @@
   // view: hướng, độ ngẩng, điểm nhìn, chiều cao khung (world), góc ống kính
   const size = { w: 1, h: 1 };
   const treeView = () => ({
-    az: .5, el: .12, tx: 0, tz: 0, ty: 13, h: Math.max(41, 57 * size.h / size.w), fov: 32,
+    az: .5, el: .12, tx: 0, tz: 0, ty: 13, h: Math.max(41, (size.w <= 600 ? 40 : 57) * size.h / size.w), fov: 32,
   });
   const qrView = () => ({
     az: 0, el: Math.PI / 2, tx: 0, tz: 0, ty: 0,

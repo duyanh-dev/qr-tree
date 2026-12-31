@@ -62,22 +62,19 @@ body:has(#btnQR.active) aside { opacity: 0; pointer-events: none; }
 
 #rays, #orb { display: none; }
 
+/* ---------- Điện thoại ---------- */
+#btnWeather { display: none; }
 @media (max-width: 600px) {
-  header { top: calc(12px + env(safe-area-inset-top)); }
-  header button { min-width: 76px; }
-
-  nav, aside { left: 12px; right: 12px; transform: none; gap: 4px; box-shadow: none; background: rgba(255,252,246,.94); }
-  nav button, aside button { flex: 1; padding: 0; }
-
-  nav { bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 0 0 20px 20px; }
-  nav button { height: 44px; border-radius: 14px; font-size: 15px; }
-
-  aside { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); flex-direction: row; padding: 6px 6px 4px;
-    border-radius: 20px 20px 0 0; border-bottom: 1px solid rgba(59,48,38,.12); }
-  aside button { height: 36px; border-radius: 12px; font-size: 13px; }
-  aside button.active { background: rgba(59,48,38,.13); color: #3b3026; }
-
-  /* khi xem mã, hàng thời tiết ẩn nên bo tròn lại thanh chính */
-  body:has(#btnQR.active) nav { border-radius: 20px; }
-  #hint { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  header { top: calc(10px + env(safe-area-inset-top)); left: 10px; transform: none; padding: 3px; }
+  header button { padding: 6px 14px; font-size: 13px; }
+  #btnWeather { display: block; position: fixed; z-index: 3; right: 10px; top: calc(10px + env(safe-area-inset-top));
+    padding: 9px 14px; font-size: 13px; color: #3b3026; background: rgba(255,252,246,.9); box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: opacity .3s; }
+  aside { left: auto; right: 10px; bottom: auto; top: calc(56px + env(safe-area-inset-top)); flex-direction: column; padding: 4px; border-radius: 18px;
+    transform: translateX(calc(100% + 16px)); visibility: hidden; transition: transform .3s ease, visibility .3s, opacity .3s; }
+  body.wx aside { transform: none; visibility: visible; }
+  aside button { padding: 8px 18px; font-size: 13px; }
+  nav { bottom: calc(10px + env(safe-area-inset-bottom)); padding: 3px; }
+  nav button { padding: 8px 14px; font-size: 13px; }
+  #hint { bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .cine #btnWeather, body:has(#btnQR.active) #btnWeather { opacity: 0; pointer-events: none; }
 }
